@@ -2,8 +2,8 @@ from fastapi import FastAPI
 from contextlib import asynccontextmanager
 from app.core.database import connect_to_mongo, close_mongo_connection
 
-# Import both auth and tasks routers now
-from app.api.routes import auth, tasks 
+
+from app.api.routes import auth, tasks , websockets
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
@@ -16,6 +16,7 @@ app = FastAPI(title="TaskFlow API", lifespan=lifespan)
 # Register the routers
 app.include_router(auth.router, prefix="/api/auth", tags=["Auth"])
 app.include_router(tasks.router, prefix="/api/tasks", tags=["Tasks"])
+app.include_router(websockets.router, tags=["WebSockets"])
 
 @app.get("/")
 async def root():
