@@ -30,7 +30,7 @@ A real-time, event-driven Task Management API built with FastAPI and MongoDB. Th
 ### 1. Clone the repository
 Navigate to your workspace and clone the project:
 ```bash
-git clone <your-repository-url>
+git clone <git clone https://github.com/sreeja1126/taskflow_api.git>
 cd taskflow_api
 2. Create and activate a virtual environment
 Windows (Command Prompt):

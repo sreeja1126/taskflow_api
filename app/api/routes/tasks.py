@@ -31,15 +31,30 @@ async def create_task(task: TaskCreate, current_user: dict = Depends(get_current
     
     return created_task
 
-@router.get("/")
-async def get_tasks(current_user: dict = Depends(get_current_user)):
-    # Get all tasks for this specific user
-    cursor = db_config.db["tasks"].find({"user_id": str(current_user["_id"])})
-    tasks = await cursor.to_list(length=100)
+@router.get("/stats/summary")
+async def get_task_stats(current_user: dict = Depends(get_current_user)):
+    """
+    MongoDB Aggregation Pipeline: Groups tasks by status to provide analytical insights.
+    """
+    pipeline = [
+        # Step 1: Filter tasks belonging only to the logged-in user
+        {"$match": {"user_id": str(current_user["_id"])}},
+        
+        # Step 2: Group by the 'status' field and count the occurrences
+        {"$group": {
+            "_id": "$status",
+            "total_tasks": {"$sum": 1}
+        }},
+        
+        # Step 3: Sort by count in descending order
+        {"$sort": {"total_tasks": -1}}
+    ]
     
-    # Convert ObjectIds to strings
-    for task in tasks:
-        task["_id"] = str(task["_id"])
+    # Execute the aggregation pipeline
+    cursor = db_config.db["tasks"].aggregate(pipeline)
+    stats = await cursor.to_list(length=100)
+    
+    return {"analytics": stats}
         
     return tasks
 
