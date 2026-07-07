@@ -32,20 +32,36 @@ Navigate to your workspace and clone the project:
 ```bash
 git clone <your-repository-url>
 cd taskflow_api
+2. Create and activate a virtual environment
+Windows (Command Prompt):
+
+DOS
 python -m venv venv
 venv\Scripts\activate
+Mac/Linux:
 
+Bash
 python3 -m venv venv
 source venv/bin/activate
+3. Install dependencies
+Ensure your virtual environment is active, then install the required packages:
 
+Bash
 pip install -r requirements.txt
+4. Configure Environment Variables
+Create a .env file in the root directory (taskflow_api/) and add your connection strings and secrets:
 
+Code snippet
 MONGODB_URL=mongodb+srv://<username>:<password>@cluster.mongodb.net/?retryWrites=true&w=majority
 JWT_SECRET_KEY=your_secret_key_here
 ALGORITHM=HS256
 ACCESS_TOKEN_EXPIRE_MINUTES=30
+🏃‍♂️ Running the Server
+Start the application using Uvicorn with live-reloading enabled:
 
+Bash
 uvicorn app.main:app --reload
+The server will start at: http://127.0.0.1:8000
 
 📖 API Documentation
 FastAPI automatically generates interactive API documentation. Once the server is running, you can access:
@@ -53,7 +69,6 @@ FastAPI automatically generates interactive API documentation. Once the server i
 Swagger UI: http://127.0.0.1:8000/docs
 
 ReDoc: http://127.0.0.1:8000/redoc
-
 
 How to Authenticate in Swagger
 Click the green Authorize lock icon.
@@ -75,4 +90,3 @@ ws://127.0.0.1:8000/ws/tasks
 Trigger a POST, PUT, or DELETE request via the Swagger UI.
 
 Watch the live JSON event (e.g., task_created) stream directly to your WebSocket listener!
-
