@@ -1,3 +1,4 @@
+<img width="1782" height="906" alt="Screenshot 2026-07-07 145310" src="https://github.com/user-attachments/assets/d4b2b72c-182b-4b03-bb59-8b5d41ba8c13" />
 # TaskFlow API
 
 A real-time, event-driven Task Management API built with FastAPI and MongoDB. This backend features complete CRUD operations for task management, secured by JWT authentication, and utilizes WebSockets to broadcast real-time database updates to connected clients.
@@ -20,7 +21,8 @@ A real-time, event-driven Task Management API built with FastAPI and MongoDB. Th
 *   **Framework:** [FastAPI](https://fastapi.tiangolo.com/)
 *   **Database:** [MongoDB](https://www.mongodb.com/) (Async Motor driver)
 *   **Real-time:** WebSockets
-*   **Validation:** Pydantic
+*   **Validation:** Pydantic<img width="1782" height="906" alt="Screenshot 2026-07-07 145310" src="https://github.com/user-attachments/assets/3125fae0-9167-4019-aee2-6f163655f774" />
+
 *   **Server:** Uvicorn
 
 ---
